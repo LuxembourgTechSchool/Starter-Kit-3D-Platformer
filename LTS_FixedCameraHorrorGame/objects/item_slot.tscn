@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cqrnhwchjuydh"]
+
+[ext_resource type="Script" uid="uid://bw22ujw1elys3" path="res://LTS_FixedCameraHorrorGame/objects/item_slot.gd" id="1_xvxi8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6roe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f57sa"]
+size = Vector3(0.12988281, 1.0246277, 0.51342773)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6roe"]
+size = Vector3(0.13671875, 1, 0.53027344)
+
+[node name="ItemSlot" type="Area3D" unique_id=117894248]
+script = ExtResource("1_xvxi8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1635871075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6125097, 0.57586473, 1.1920929e-07)
+shape = SubResource("BoxShape3D_x6roe")
+debug_color = Color(0.64705884, 0.52156866, 0, 1)
+
+[node name="Slot_Start" type="Marker3D" parent="." unique_id=638169232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3203081, 0.37180287, 0)
+
+[node name="Slot_End" type="Marker3D" parent="." unique_id=1385162156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37180287, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1263799378]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=781578888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5178375, 0)
+shape = SubResource("BoxShape3D_f57sa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2493529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020337492, 0.50699025, 0)
+mesh = SubResource("BoxMesh_x6roe")

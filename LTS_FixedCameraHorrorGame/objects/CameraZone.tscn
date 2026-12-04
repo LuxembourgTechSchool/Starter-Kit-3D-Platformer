@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c4xkpmldnhwit"]
+
+[ext_resource type="Script" uid="uid://cej6u2ynaumd3" path="res://LTS_FixedCameraHorrorGame/objects/camera_zone.gd" id="1_ukbms"]
+[ext_resource type="Material" uid="uid://du285w5n1cnwj" path="res://LTS_FixedCameraHorrorGame/materials/m_debug.tres" id="2_8j5p7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6roe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6roe"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_x6roe"]
+
+[node name="CameraZone" type="Node3D" unique_id=827671296]
+script = ExtResource("1_ukbms")
+
+[node name="TriggerZone" type="Area3D" parent="." unique_id=394658772]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerZone" unique_id=576284809]
+shape = SubResource("BoxShape3D_x6roe")
+debug_color = Color(0.038689326, 0.8297341, 0, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=476639273]
+
+[node name="CameraPreview" type="Node3D" parent="Camera3D" unique_id=2129393031]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D/CameraPreview" unique_id=2087583444]
+transform = Transform3D(0.23017406, 0, 0, 0, 0.23017406, 0, 0, 0, 0.23017406, 0, 0, 0.2710343)
+mesh = SubResource("BoxMesh_x6roe")
+surface_material_override/0 = ExtResource("2_8j5p7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Camera3D/CameraPreview" unique_id=447050617]
+transform = Transform3D(5.3501346e-09, 6.4492185e-09, 0.1862117, 0.2524911, -4.4651722e-18, -3.945714e-09, -2.1661569e-16, 0.14754093, -8.139571e-09, 0, 0, 0.111837566)
+material_override = ExtResource("2_8j5p7")
+mesh = SubResource("PrismMesh_x6roe")

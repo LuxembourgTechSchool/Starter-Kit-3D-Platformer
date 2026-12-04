@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://7v1x0qqje4un"]
+
+[ext_resource type="Script" uid="uid://dfdpu7nhyr84e" path="res://LTS_FixedCameraHorrorGame/objects/item.gd" id="1_cibjg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_x6roe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f57sa"]
+albedo_color = Color(0.97663826, 0.3300926, 0.29520303, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x6roe"]
+
+[node name="Item" type="Node3D" unique_id=1677653767]
+script = ExtResource("1_cibjg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1999795757]
+mesh = SubResource("SphereMesh_x6roe")
+surface_material_override/0 = SubResource("StandardMaterial3D_f57sa")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=619131710]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=207295914]
+shape = SubResource("SphereShape3D_x6roe")

@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 
 signal coin_collected
@@ -20,12 +21,19 @@ var jump_double = true
 
 var coins = 0
 
+## NEW LTS
+var inventory: Inventory = Inventory.new()
+##
+
 @onready var particles_trail = $ParticlesTrail
 @onready var sound_footsteps = $SoundFootsteps
 @onready var model = $Character
 @onready var animation = $Character/AnimationPlayer
 
 # Functions
+
+func _ready() -> void:
+	inventory.changed.connect(refresh_inventory)
 
 func _physics_process(delta):
 
@@ -157,7 +165,9 @@ func jump():
 # Collecting coins
 
 func collect_coin():
-
 	coins += 1
-
 	coin_collected.emit(coins)
+	
+func refresh_inventory() -> void:
+	for slot in inventory.items.values():
+		print(slot.item.name, " x", slot.quantity)
