@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://caldi3klm2ngy"]
+
+[ext_resource type="Script" uid="uid://br5psoso4a8cd" path="res://LTS_RayCastExamples/scripts/enemy.gd" id="1_r7ngx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_isg3q"]
+size = Vector3(1, 0.40930176, 1.0790405)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f4l0t"]
+albedo_color = Color(0, 0.6930766, 0.7760264, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6roe"]
+size = Vector3(1, 0.43270874, 1.0629883)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x6roe"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x6roe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f57sa"]
+albedo_color = Color(0.19249028, 0.52610886, 1, 1)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1555212858]
+script = ExtResource("1_r7ngx")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1145323883]
+transform = Transform3D(0.8372843, 0.54662883, -0.012322778, -0.5467677, 0.83707166, -0.018870294, 4.4620055e-10, 0.022537502, 0.999746, 0.2036171, 0.83799267, -0.03980875)
+mesh = SubResource("BoxMesh_isg3q")
+skeleton = NodePath("HeadArea")
+surface_material_override/0 = SubResource("StandardMaterial3D_f4l0t")
+
+[node name="HeadArea" type="Area3D" parent="Head" unique_id=462714032]
+transform = Transform3D(1, 0, 0, 0, 0.9509572, -0.30932257, 0, 0.30932257, 0.9509572, -0.026663303, -0.76234686, -0.20773546)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/HeadArea" unique_id=1843430790]
+transform = Transform3D(1, 0, 0, 0, 0.95167804, 0.3070975, 0, -0.3070975, 0.95167804, 0, 0.76455426, -0.05844658)
+shape = SubResource("BoxShape3D_x6roe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=731757937]
+shape = SubResource("CapsuleShape3D_x6roe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=966028512]
+mesh = SubResource("CapsuleMesh_x6roe")
+surface_material_override/0 = SubResource("StandardMaterial3D_f57sa")

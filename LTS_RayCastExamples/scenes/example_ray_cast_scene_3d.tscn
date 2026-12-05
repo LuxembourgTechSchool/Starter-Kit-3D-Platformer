@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dwtsurbncljhi"]
+
+[ext_resource type="Script" uid="uid://dvxv6bfcy26op" path="res://LTS_RayCastExamples/scripts/example_raycast_3d.gd" id="1_0mq78"]
+[ext_resource type="Script" uid="uid://c1je8d2e2by1e" path="res://LTS_RayCastExamples/scripts/example_shapecast_3d.gd" id="2_4h61s"]
+[ext_resource type="PackedScene" uid="uid://caldi3klm2ngy" path="res://LTS_RayCastExamples/scenes/enemy.tscn" id="2_utfhb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6roe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x6roe"]
+radius = 0.66
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_x6roe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utfhb"]
+albedo_color = Color(0.06, 0.06, 0.06, 1)
+
+[node name="ExampleRayCastScene3D" type="Node3D" unique_id=754205593]
+
+[node name="0_RayCast" type="Node3D" parent="." unique_id=1333957310]
+script = ExtResource("1_0mq78")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="0_RayCast" unique_id=1926777735]
+mesh = SubResource("BoxMesh_x6roe")
+
+[node name="RayCast3D" type="RayCast3D" parent="0_RayCast" unique_id=1577939972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53460556, 0, 0.029215693)
+target_position = Vector3(3, 0, 0)
+
+[node name="Timer" type="Timer" parent="0_RayCast" unique_id=193510951]
+autostart = true
+
+[node name="1_ShapeCast" type="Node3D" parent="." unique_id=195025829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.683897)
+script = ExtResource("2_4h61s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="1_ShapeCast" unique_id=637606078]
+mesh = SubResource("BoxMesh_x6roe")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="1_ShapeCast" unique_id=528375554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5898479, 0, -0.04285884)
+shape = SubResource("SphereShape3D_x6roe")
+target_position = Vector3(3, 0, 0)
+
+[node name="Timer" type="Timer" parent="1_ShapeCast" unique_id=1894128778]
+autostart = true
+
+[node name="Enemy" parent="." unique_id=1555212858 instance=ExtResource("2_utfhb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8577223, 0, 0.045401692)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=785689456]
+transform = Transform3D(0.77697426, 0.40362933, -0.48310906, 0.026642345, 0.74563926, 0.66581714, 0.6289683, -0.53019387, 0.5685889, -0.19123256, 2.787929, 4.530145)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=768511288]
+transform = Transform3D(28.494719, 0, 0, 0, 0.9999996, 0, 0, 0, 29.340044, 0, -1.2913988, 0)
+mesh = SubResource("PlaneMesh_x6roe")
+surface_material_override/0 = SubResource("StandardMaterial3D_utfhb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1858369773]
+transform = Transform3D(0.36013544, -0.92384434, 0.12966928, 0, 0.1389959, 0.99029297, -0.9329001, -0.35663956, 0.050057348, 7.8199887, 1.42521, 0.9372759)
+shadow_enabled = true
+
+[node name="Enemy2" parent="." unique_id=705527646 instance=ExtResource("2_utfhb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7194178, -2.3841858e-07, 2.2295175)
+
+[node name="Enemy3" parent="." unique_id=180142145 instance=ExtResource("2_utfhb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4404824, 0, 3.105513)
+
+[connection signal="timeout" from="0_RayCast/Timer" to="0_RayCast" method="_on_timer_timeout"]
+[connection signal="timeout" from="1_ShapeCast/Timer" to="1_ShapeCast" method="_on_timer_timeout"]
